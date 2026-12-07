@@ -1,0 +1,396 @@
+@charset "UTF-8";
+/* =========================================================
+   Kim Namhee Portfolio — Responsive (Tablet / Mobile)
+   PC(1280~)는 cover.css 그대로. 이 파일은 1279px 이하만 덮어씀
+   Tablet : 768 ~ 1279  · 기준 768 / 1rem = 10px (폭 비례, 최대 13px)
+   Mobile :     ~ 767  · 기준 375 / 1rem = 10px (폭 비례, 최대 11.5px)
+   ※ rem 값은 index.html head 스크립트가 계산. 아래 html font-size는 스크립트 미동작 시 대체값
+   Layout : PC의 절대 좌표 배치 → 태블릿·모바일은 흐름(flow) 배치
+   ========================================================= */
+
+/* 태블릿·모바일 전용 요소 : PC에서는 숨김 */
+.cup-slot,.about__cup,.mnav{display:none}
+
+/* =========================================================
+   TABLET + MOBILE 공통 (~1279)
+   ========================================================= */
+@media (max-width:1279px){
+  html{font-size:min(calc(100vw / 76.8),13px)}
+  :root{--dv:0rem;--px:4rem;--cup-w:min(44rem,calc(var(--vh,100vh) * .46))}
+
+  /* 줄바꿈 : 한글은 어절(단어) 단위, 긴 영문 문장은 줄 길이를 고르게 */
+  .hero__intro,.about__ko,.row__d,.aw__ko,.cell__meta,.ft__desc,.cv__st,.cv__big,.bub,.cv__box2--mail,.cv__re,.cv__from,.cv__note{word-break:keep-all;overflow-wrap:break-word}
+  .about__l1,.about__l2,.aw__l1,.aw__l2,.hero__quote{text-wrap:balance}
+
+  .intro__copy{font-size:2rem;letter-spacing:-.05rem}
+
+  /* ---------- HERO ---------- */
+  /* --vh : cover.js가 폭이 바뀔 때만 고정하는 화면 높이(px) (툴바 접힘·펼침에 흔들리지 않게)
+     sticky top = 화면 절반 - About 중앙(px, cover.js가 실측해서 --about-c로 넣음) */
+  .hero{top:calc(var(--vh,100vh) / 2 - var(--about-c,0px));height:auto;display:flex;flex-direction:column;padding:0 var(--px)}
+  .hero__bg{background-size:cover;background-position:50% 0}
+  /* 흐름 배치 요소도 배경(absolute) 위에 그려지도록 position 지정 */
+  .hero__quote,.hero__intro,.hero__contact,.hero__scroll,.hero__meta{position:relative;left:auto;top:auto}
+  .h-line--x,.h-line--y{display:none}
+  .h-line--g{left:0;top:7.2rem;width:100%}
+
+  .gnb{position:relative;left:auto;top:auto;width:auto;height:7.2rem;justify-content:flex-end;gap:2.8rem;flex:none}
+  .gnb a{font-size:1.6rem;letter-spacing:-.032rem}
+  .gnb__contact .emoji{font-size:1.2rem}
+
+  /* FORM : 컨텐츠 폭에 꽉 차게 (폭의 39%) → 자식은 cqw 단위로 비례 배치 */
+  .tit{position:relative;left:auto;top:auto;width:auto;height:auto;margin-top:3.2rem;padding-bottom:3.2rem;container-type:inline-size;flex:none}
+  .tit::after{content:"";position:absolute;left:calc(var(--px) * -1);right:calc(var(--px) * -1);bottom:0;height:1px;background:rgba(255,255,255,.2);transform-origin:0 0;transition:transform 1.4s var(--ease)}
+  body.is-loading .tit::after{transform:scaleX(0)}
+  .tit__form{position:relative;left:auto;top:auto;width:auto;height:auto;font-size:39cqw;letter-spacing:-.1em;margin-left:-.02em}
+  .tit__sub{top:calc(39cqw * .508);transform:translate(-50%,-50%);font-size:1.8rem}
+
+  .hero__quote{margin-top:4rem;font-size:3.2rem;line-height:1.15;letter-spacing:-.064rem}
+  .hero__badge{position:relative;left:auto;top:auto;align-self:flex-end;margin-top:3.2rem}
+  .hero__intro{margin-top:4.8rem;white-space:normal}
+  .hero__intro{font-size:1.8rem}
+  .hero__contact{--g:.8rem;margin-top:2.4rem}
+  .hero__scroll{left:auto;top:auto;align-self:center;width:auto;margin:5.6rem 0 0}
+
+  /* 머그컵 : 시작 자리(#cupStart) → About 자리(#cupEnd)로 이동. 크기는 같음 */
+  .cup-slot,.about__cup{display:block;flex:none;width:var(--cup-w);height:calc(var(--cup-w) * .994)}
+  .cup-slot{align-self:center;margin-top:2rem}
+  .cup{width:var(--cup-w);height:calc(var(--cup-w) * .994)}
+
+  /* 역할·회사·담당·툴 + 수상 (오른쪽 정렬) */
+  .hero__meta{display:flex;flex-direction:column;align-items:flex-end;margin-top:2.4rem}
+  .hero__role,.hero__co,.hero__scope,.hero__tool,.stat{position:static}
+  .hero__role{font-size:2.6rem}
+  .hero__co{margin-top:1.2rem;font-size:1.4rem}
+  .hero__scope{margin-top:.5rem;font-size:1.4rem}
+  .hero__tool{margin-top:.5rem;font-size:1.4rem;text-align:right}
+  .stat{margin-top:3.2rem;width:28rem}
+  .stat__rule{width:100%}
+  .stat__num{font-size:5.6rem}
+  .stat__t{font-size:1.6rem}
+  .stat__s{font-size:1.3rem}
+
+  /* About : 히어로 마지막 화면. 한 화면 높이 안에서 세로 중앙 (컵 위 · 문구 아래) */
+  .about{position:relative;left:auto;top:auto;width:auto;height:auto;min-height:var(--vh,100vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.2rem;padding:8rem 0;text-align:center;white-space:normal;flex:none}
+  .about__txt{max-width:64rem}
+  .about__label,.about__l1,.about__l2,.about__ko{position:static}
+  .about__label{font-size:1.4rem}
+  .about__l1,.about__l2{font-size:3.4rem;line-height:1.18;letter-spacing:-.068rem}
+  .about__l1{margin-top:1.6rem}
+  .about__ko{margin-top:2.4rem;font-size:1.7rem}
+  .about__list{display:inline-flex;align-items:flex-start;text-align:left}
+  .about__list li{align-items:flex-start}
+  .about__tag{font-size:1.4rem}
+  /* 긴 영문 줄도 줄바꿈되도록 : 줄마다 그라데이션이 따로 지나감 */
+  .about .gw{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+  /* ---------- PORTFOLIO ---------- */
+  .pf{padding:12rem var(--px) 10rem;box-shadow:0 -2.4rem 4.8rem rgba(0,0,0,.25)}
+  .sec-head{margin-bottom:4.8rem}
+  .sec-head__t{font-size:14rem;height:auto;letter-spacing:-.05em}
+  .sec-head__n{font-size:2.8rem;letter-spacing:-.05em}
+
+  /* 행 높이는 cover.js가 실측 (펼침 = 행 전체, 접힘 = 서브 줄까지) */
+  .rw,.rw:last-child{width:100%;height:auto;overflow:visible;will-change:transform;background:#fff}
+  .row{height:auto;padding:3.2rem 0 6.4rem;display:flex;flex-direction:column;align-items:flex-start}
+  .rw:last-child .row{padding-bottom:0}
+  .row__line{width:100%}
+  .row__txt{position:static;white-space:normal}
+  .row__t{font-size:6.4rem;letter-spacing:-.05em}
+  .row__s{font-size:1.6rem;letter-spacing:-.048rem}
+  .row__d{margin-top:2.4rem;font-size:1.7rem;letter-spacing:-.051rem}
+  .row__d--2{margin-top:2.4rem}
+  .row__info{width:100%;max-width:48rem;margin-top:2.4rem}
+  .row__info dd{white-space:normal;word-break:keep-all}
+  /* 버튼 : 썸네일 아래로 */
+  .row__btns{position:static;order:1;margin-top:2.4rem}
+
+  /* 썸네일 : 사진 + 로고 + 정보 그리드 */
+  .rw .thumb{translate:none}   /* 위아래로 쌓이는 배치라 접힐 때 썸네일 시차 이동은 끔 */
+  /* 정보 박스 ↔ 썸네일 간격 : 썸네일(모바일 zoom)이 아닌 텍스트 쪽 여백으로 확보 */
+  .row__txt{padding-bottom:4.8rem}
+  /* 썸네일 radius = 정보 박스와 동일(.8rem). 모바일은 zoom 역보정 */
+  .thumb,.thumb.thumb{margin-top:0;border-radius:calc(.8rem / var(--z,1))}
+  .row.is-in .thumb{clip-path:inset(0 round calc(.8rem / var(--z,1)))}
+
+  /* ---------- AWARDS ---------- */
+  .aw{padding:12rem var(--px) 10rem}
+  .sec-head--aw{margin-bottom:4.8rem}
+  .aw__txt{height:auto;white-space:normal}
+  .aw__label,.aw__l1,.aw__l2,.aw__ko{position:static}
+  .aw__label{font-size:1.4rem}
+  .aw__l1,.aw__l2{font-size:3.4rem;line-height:1.18;letter-spacing:-.068rem}
+  .aw__l1{margin-top:1.6rem}
+  .aw__ko{margin-top:2.4rem;font-size:1.7rem}
+
+  .board{width:100%;margin-top:6rem}
+  .tier{display:grid;grid-template-columns:1fr 1fr}
+  .cell{width:auto;padding:2rem 2rem 2.8rem}
+  .cell+.cell{border-left:0}
+  .tier .cell:nth-child(even){border-left:1px solid #000}
+  .tier .cell:nth-child(n+3){border-top:1px solid #000}
+  .cell__img{height:auto;aspect-ratio:406/300;margin-top:0}
+  .dots{left:50%;top:50%;transform:translate(-50%,-50%)}
+  .cell__img--sel{aspect-ratio:auto;padding:2rem}
+  .cell__body{white-space:normal}
+  .cell__tier{font-size:6rem;margin-bottom:1.2rem}
+  .cell__name{font-size:2rem}
+  .cell__meta{font-size:1.4rem}
+
+  .year{flex-direction:column;min-height:0}
+  .year__lb{width:auto;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:2rem;padding:2rem 2rem 2.4rem}
+  .year__lb .cell__tier{margin-bottom:.8rem}
+  .year__bars{border-left:0;border-top:1px solid #000;padding:4rem 2rem 3.2rem}
+  .chart,.years{gap:3.2rem}
+  /* 막대가 자라도 섹션 높이가 변하지 않게 그래프 높이를 미리 확보 (숫자 4.4 + 간격 1.2 + 최대 막대 12) → 푸터 위치 고정 */
+  .chart{min-height:17.6rem}
+  .bar__n{font-size:4.4rem}
+  .bar__n{text-align:center}
+  .years{font-size:1.4rem}
+
+  .awt{height:auto;min-height:7.2rem;padding:1.6rem 0;gap:1.6rem}
+  .awt__t{font-size:1.8rem}
+  .awt__btn{font-size:1.4rem}
+  .awl__in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.2rem}
+  .awl__col,.awl__col:last-child{padding:2rem 0 0}
+  .awl__y{font-size:4rem}
+  .awl__items{padding-bottom:2.4rem}
+
+  /* ---------- FOOTER ---------- */
+  .ft{height:auto;padding:9.6rem var(--px) 0;display:flex;flex-direction:column}
+  .ft__bg{background-size:cover;background-position:50% 0}
+  .ft__ln{display:none}
+  /* 흐름 배치 요소도 배경(absolute) 위에 그려지도록 relative */
+  .ft__label{position:relative;left:auto;top:auto}
+  .ft__cta{position:relative;left:auto;top:auto;margin-top:2rem;font-size:11.6rem}
+  .ft__right{position:relative;left:auto;top:auto;width:auto;margin-top:4rem}
+  .ft__desc{font-size:1.8rem}
+  .ft__btns{flex-wrap:wrap}
+  .ft__nav{position:relative;left:auto;top:auto;width:auto;margin-top:6.4rem;padding-top:4rem;border-top:1px solid rgba(255,255,255,.3)}
+  .ft__nav a{font-size:2.2rem}
+  .ft__top{position:relative;left:auto;top:auto;align-self:flex-end;margin-top:-4.2rem}
+  .ft__legal{position:relative;left:auto;top:auto;width:auto;height:auto;margin-top:5.6rem;padding:2rem 0 3.2rem;border-top:1px solid rgba(255,255,255,.3);
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2.4rem;white-space:normal;font-size:1.3rem}
+  .ft__legal p{position:static;top:auto}
+  .fcup{left:auto;right:var(--px);top:6.4rem;width:12rem;height:11.05rem}
+
+  /* ---------- CLIENT VOICE : 화면 폭에 맞춘 모달, 내용이 길면 안에서 스크롤 ---------- */
+  .cv__box{width:calc(100% - 4.8rem);max-width:72rem;height:auto;max-height:calc(100% - 4.8rem);padding:4.8rem 4rem 3.2rem;overflow-y:auto;overscroll-behavior:contain}
+  .cv__hd{white-space:normal;flex-wrap:wrap;gap:1.6rem}
+  .cv__t{font-size:4.8rem}
+  .cv__body{flex:none;flex-direction:column;gap:3.2rem}
+  .cv__msg,.cv__org,.cv__org--flex{width:100%;flex:none}
+  .cv__big{white-space:normal;font-size:1.8rem}
+  .bub{white-space:normal}
+  .cv__ft{flex-direction:column;align-items:flex-start;gap:.6rem;white-space:normal}
+  .cv__note{text-align:left}
+}
+
+
+/* 태블릿 : 썸네일을 사진 + 로고 + 정보 그리드로 재배치 */
+@media (min-width:768px) and (max-width:1279px){
+  .thumb{position:relative;left:auto;top:auto;width:100%;height:auto;margin-top:3.2rem;container-type:inline-size;
+    display:grid;grid-template-columns:24% 1fr auto;column-gap:2.4rem;padding:0 2.4rem 2.4rem}
+  .thumb__ph{position:relative;left:auto;top:auto;width:auto;height:auto;grid-column:1/-1;aspect-ratio:1080/330;margin:0 -2.4rem}
+  .thumb__logo{left:2.4rem;top:calc(30.556cqw - .739em);font-size:16.73cqw;letter-spacing:-.04em}
+  .thumb__lb,.thumb__pj,.thumb__ds,.thumb__yr,.thumb__sc{position:static;left:auto;right:auto;top:auto}
+  .thumb__lb{grid-column:1;grid-row:2;margin-top:1.6rem;font-size:1.5rem}
+  .thumb__pj{grid-column:2/4;grid-row:2;margin-top:1.6rem;font-size:1.5rem;white-space:normal}
+  .thumb__ds,.thumb__ds--wrap{grid-column:2;grid-row:3;width:auto;margin-top:.8rem;font-size:1.15rem;line-height:1.5;white-space:normal}
+  .thumb__yr{grid-column:2;grid-row:4;align-self:end;margin-top:2rem;font-size:1.5rem}
+  .thumb__sc{grid-column:3;grid-row:3/5;align-self:end;font-size:1.5rem}
+}
+
+/* 태블릿 가로(예: 1024 x 768) : About을 PC처럼 문구 왼쪽 · 컵 오른쪽으로 */
+@media (min-width:768px) and (max-width:1279px) and (orientation:landscape){
+  .about{flex-direction:row;justify-content:space-between;text-align:left;gap:4rem}
+  .about__cup{order:2}
+  .about__txt{flex:1;min-width:0}
+  .about__l1,.about__l2{font-size:3rem}
+}
+
+/* =========================================================
+   MOBILE (~767)
+   ========================================================= */
+@media (max-width:767px){
+  html{font-size:min(calc(100vw / 37.5),11.5px)}
+  :root{--px:2rem;--cup-w:min(26rem,calc(var(--vh,100vh) * .38))}
+
+  /* GNB → 햄버거 메뉴 (.mnav) */
+  .gnb{display:none}
+  .h-line--g{top:6.4rem}
+  .mnav{display:block}
+
+  /* ---------- HERO ---------- */
+  .tit{margin-top:6.4rem;padding-top:3.2rem}
+  .tit__sub{top:calc(3.2rem + 39cqw * .508);font-size:1.1rem}
+  .pill{gap:.4rem;padding:.8rem 1.1rem;font-size:1.3rem;border-radius:.6rem}
+  .pill .xi{font-size:1rem}
+  .intro__copy{font-size:1.82rem;letter-spacing:-.045rem}
+  .tit{padding-bottom:2.4rem}
+  .hero__contact{margin-top:2rem}
+
+  .hero__quote{margin-top:3.6rem;font-size:2.1rem;letter-spacing:-.042rem}
+  .hero__intro{margin-top:3.6rem}
+  .hero__intro{font-size:1.45rem}
+  .hero__scroll{margin-top:4rem;font-size:1.2rem}
+
+  .hero__meta{align-items:stretch;margin-top:3.2rem}
+  .hero__role{font-size:2.2rem;text-align:left}
+  .hero__co,.hero__scope,.hero__tool{font-size:1.3rem;text-align:left}
+  .stat{width:auto;align-items:flex-start;margin-top:2.4rem;gap:1.6rem}
+  .stat__num{font-size:4.8rem}
+
+  .about{gap:2.4rem;padding:6.4rem 0}
+  .about__l1,.about__l2{font-size:2.2rem;letter-spacing:-.044rem}
+  .about__l1{margin-top:1.2rem}
+  .about__ko{margin-top:2rem;font-size:1.45rem}
+  .about__ko br{display:none}
+  .about__list{gap:.8rem}
+  .about__list li{gap:.8rem}
+  .about__tag{padding:.2rem .8rem;font-size:1.25rem}
+
+  /* ---------- PORTFOLIO ---------- */
+  .pf{padding:8rem var(--px) 8rem}
+  .sec-head{margin-bottom:3.2rem}
+  .sec-head__t{font-size:7.6rem}
+  .sec-head__n{font-size:1.8rem}
+  .row{padding:2.4rem 0 5.6rem}
+  .row__t{font-size:4.2rem}
+  .row__s{margin-top:.8rem;font-size:1.35rem}
+  .row__d{margin-top:2.4rem;font-size:1.45rem}
+  .row__d br{display:none}
+  .row__btns{margin-top:2.4rem;gap:.8rem}
+  .row__s{font-size:1.25rem;letter-spacing:-.05rem}
+  .row__info{padding:1.4rem 1.6rem;gap:1rem}
+  .row__info dt{width:6.4rem;font-size:1.2rem}
+  .row__info dd{font-size:1.35rem}
+  /* 썸네일 : PC 썸네일(1080 x 560) 구성을 그대로, 화면 폭에 맞춰 통째로 축소 (cover.js가 zoom 계산) */
+  .thumb{position:relative;left:auto;top:auto;flex:none}
+  .row__txt{padding-bottom:3.6rem}
+  .btn{padding:1rem 1.3rem;font-size:1.4rem}
+
+
+  /* ---------- AWARDS ---------- */
+  .aw{padding:8rem var(--px) 8rem}
+  .sec-head--aw{margin-bottom:3.2rem}
+  .aw__l1,.aw__l2{font-size:2.2rem;letter-spacing:-.044rem}
+  .aw__l1{margin-top:1.2rem}
+  .aw__ko{margin-top:2rem;font-size:1.45rem}
+  .aw__ko br{display:none}
+
+  .board{margin-top:4rem}
+  .tier{grid-template-columns:1fr}
+  .tier .cell:nth-child(even){border-left:0}
+  .tier .cell+.cell{border-top:1px solid #000}
+  .cell{padding:2rem 0 2.4rem}
+  .cell__tier{font-size:4.8rem}
+  .cell__name{font-size:1.8rem}
+  .cell__meta{font-size:1.3rem}
+  .cell__img--dots{aspect-ratio:auto;height:16rem}
+  .dots{width:auto;grid-template-columns:repeat(5,1.1rem);gap:1rem}
+  .dots i{width:1.1rem;height:1.1rem}
+  .cell__img--sel{padding:1.6rem}
+  .sel__n{font-size:1.45rem}
+
+  .awt{flex-wrap:wrap}
+  .awt__t{font-size:1.6rem}
+  .awt__n{font-size:1.4rem}
+  .awt__btn{padding:1rem 1.4rem;font-size:1.3rem}
+  .awl__in{grid-template-columns:1fr}
+  .awl__y{font-size:3.2rem}
+  .awl__name{font-size:1.5rem}
+  .awl__sc{font-size:1.2rem}
+
+  .year__lb{flex-direction:column;align-items:flex-start;padding:2rem 0 2.4rem}
+  .year__bars{padding:3.2rem 0 2.4rem}
+  .chart,.years{gap:1.2rem}
+  .chart{min-height:16rem}   /* 숫자 2.8 + 간격 1.2 + 최대 막대 12 */
+  .bar__n{font-size:2.8rem}
+  .years{font-size:1.2rem}
+
+  /* ---------- FOOTER ---------- */
+  .ft{padding-top:4rem}
+  .ft__cta{font-size:5.8rem;letter-spacing:-.116rem}
+  .ft__right{margin-top:3.2rem;gap:2rem}
+  .ft__desc{font-size:1.5rem}
+  .ft__btns{flex-direction:column;align-items:flex-start}
+  .ft__nav{margin-top:4.8rem;padding-top:3.2rem}
+  .ft__nav a{font-size:2rem}
+  /* 컵 : 문구와 같은 줄에 두지 않고 맨 위에 작게 → 그 아래로 문구 */
+  .fcup{position:relative;z-index:1;left:auto;right:auto;top:auto;order:-1;flex:none;width:6.4rem;height:5.9rem;margin-bottom:3.2rem}
+  .fcup__steam{transform:scale(.5);transform-origin:0 100%}
+  /* 하단 문구 왼쪽 정렬, Back to top은 맨 아래 */
+  .ft__legal{flex-direction:column;align-items:flex-start;margin-top:4.8rem;padding-bottom:2.4rem;font-size:1.2rem}
+  .ft__legal p,.ft__c3{text-align:left}
+  .ft__top{order:10;align-self:flex-start;margin:0 0 calc(3.2rem + env(safe-area-inset-bottom,0px));font-size:1.4rem;padding:.9rem 1.3rem}
+
+  /* ---------- CLIENT VOICE ---------- */
+  .cv__box{width:calc(100% - 2.4rem);max-height:calc(100% - 2.4rem);padding:4.8rem 2rem 2.4rem}
+  .cv__x{right:1.2rem;top:1.2rem}
+  .cv__hd{padding-bottom:2rem}
+  .cv__t{font-size:3.6rem;letter-spacing:-.18rem}
+  .cv__st{font-size:1.35rem}
+  .cv__pj{align-items:flex-start;text-align:left}
+  .cv__body{gap:2.4rem;padding:2rem 0}
+  .cv__big{font-size:1.6rem}
+  .cv__big br{display:none}
+  .cv__box2{padding:1.4rem}
+  .cv__from{font-size:1.3rem}
+  .cv__note{font-size:1.15rem}
+
+  /* ---------- PORTFOLIO VIEWER ---------- */
+  .pv__back{bottom:calc(2rem + env(safe-area-inset-bottom,0px));padding:1.2rem 1.8rem;font-size:1.4rem}
+
+  /* ---------- MOBILE MENU ---------- */
+  .mnav__btn{position:fixed;top:1rem;right:1rem;z-index:1810;width:4.4rem;height:4.4rem;border-radius:50%;
+    background:#111;border:1px solid rgba(255,255,255,.18);box-shadow:0 .4rem 1.2rem rgba(0,0,0,.25);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;
+    transition:opacity .8s var(--ease) .3s,transform .8s var(--ease) .3s}
+  .mnav__btn span{display:block;width:1.6rem;height:1.5px;background:#fff;border-radius:1px;transition:transform .5s var(--ease)}
+  .mnav.is-open .mnav__btn span:first-child{transform:translateY(calc(.25rem + .75px)) rotate(45deg)}
+  .mnav.is-open .mnav__btn span:last-child{transform:translateY(calc(-.25rem - .75px)) rotate(-45deg)}
+  body.is-loading .mnav__btn{opacity:0;transform:scale(.6)}
+  html.pv-open .mnav{display:none}
+
+  .mnav__panel{position:fixed;inset:0;z-index:1800;color:#fff;background:#1a1a1a url(../img/bg.webp) 50% 0/cover no-repeat;
+    padding:9.6rem var(--px) calc(4rem + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between;gap:4rem;overflow-y:auto;
+    clip-path:circle(0 at calc(100% - 3.2rem) 3.2rem);visibility:hidden;transition:clip-path .7s var(--ease-io),visibility 0s .7s}
+  .mnav.is-open .mnav__panel{clip-path:circle(150% at calc(100% - 3.2rem) 3.2rem);visibility:visible;transition:clip-path .8s var(--ease-io),visibility 0s}
+  .mnav__nav{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.2)}
+  .mnav__nav a{display:flex;align-items:baseline;gap:1.2rem;padding:1.6rem 0;border-bottom:1px solid rgba(255,255,255,.2);
+    font-weight:300;font-size:4rem;line-height:1;letter-spacing:-.16rem;
+    opacity:0;transform:translate3d(0,2rem,0);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+  .mnav__no{width:2.4rem;font-size:1.2rem;letter-spacing:0;color:rgba(255,255,255,.6)}
+  .mnav.is-open .mnav__nav a{opacity:1;transform:none}
+  .mnav.is-open .mnav__nav a:nth-child(1){transition-delay:.25s}
+  .mnav.is-open .mnav__nav a:nth-child(2){transition-delay:.3s}
+  .mnav.is-open .mnav__nav a:nth-child(3){transition-delay:.35s}
+  .mnav.is-open .mnav__nav a:nth-child(4){transition-delay:.4s}
+  .mnav.is-open .mnav__nav a:nth-child(5){transition-delay:.45s}
+  .mnav__info{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+  .mnav__info .pill{font-size:1.4rem;padding:1rem 1.4rem}
+  html.menu-open,html.menu-open body{overflow:hidden}
+}
+
+/* =========================================================
+   터치 기기 : 커스텀 커서 끄고 기본 탭
+   ========================================================= */
+@media (hover:none),(pointer:coarse){
+  .cursor{display:none}
+  .thumb{cursor:pointer}
+}
+
+/* PC(1280~1440) 노트북 최소 글자 크기 보정 : rem이 작아져도 12px 아래로 내려가지 않게 */
+@media (min-width:1280px){
+.cell__meta{font-size:max(1.5rem,12px)}
+.awl__sc{font-size:max(1.3rem,12px)}
+.row__info dt{font-size:max(1.3rem,12px)}
+.row__info dd{font-size:max(1.5rem,12px)}
+.sel__cap,.sel__y{font-size:max(1.3rem,12px)}
+.sel__ft{font-size:max(1.4rem,12px)}
+.stat__s{font-size:max(1.4rem,12px)}
+.ft__legal{font-size:max(1.4rem,12px)}
+.cv__re p{font-size:max(1.4rem,12px)}
+.cv__note{font-size:max(1.2rem,12px)}
+}
